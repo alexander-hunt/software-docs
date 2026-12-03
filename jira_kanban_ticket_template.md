@@ -29,7 +29,7 @@ Use the issue key to identify the ticket. Paste the summary into Jira's Summary 
 **Completion update (fill in when closing)**  
 [Two sentences: what was completed and how it was verified, then any observed impact or remaining need. Distinguish observed results from expected benefits.]
 
-See the [example Jira ticket](./jira_kanban_ticket_example.md) for a completed sample.
+See the completed [delivery example](./jira_kanban_ticket_example.md) and [investigation example](./jira_kanban_investigation_example.md).
 
 ## Use it on your Kanban board
 
