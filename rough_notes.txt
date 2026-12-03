@@ -1,0 +1,1 @@
+OPS-142: Export was using last week’s reporting period. Fixed the filter. Next step is to regenerate the file and compare totals with the source.

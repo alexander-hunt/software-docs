@@ -1,14 +1,14 @@
 # Jira Kanban ticket template
 
-Paste the summary and description into the corresponding Jira fields. Replace the bracketed prompts and remove sections that do not apply. The template works for delivery, operational work, and investigations. For an investigation, name the decision or finding it will produce.
+Use the issue key to identify the ticket. Paste the summary into Jira's Summary field, and the remaining ticket details into the Description field. Add comments separately. Replace the bracketed prompts and remove sections that do not apply. The template works for delivery, operational work, and investigations. For an investigation, name the decision or finding it will produce.
 
 ## Copy into Jira
+
+# Issue Key: [PROJECT-123]
 
 **Summary**
 
 [Action verb + concrete outcome, deliverable, or decision]
-
-**Description**
 
 **Outcome and value**  
 [What will change, who benefits, and why it matters. State the expected benefit in one or two sentences.]
@@ -20,11 +20,14 @@ Paste the summary and description into the corresponding Jira fields. Replace th
 - [An observable result or decision is in place.]
 - [A check, artifact, or sign-off verifies it, if applicable.]
 
-**Blocker or dependency (if any)**  
-[What is needed, who can help, and the next action. Include the Jira key if there is a related issue.]
+**Comment**  
+[Two sentences: what changed or was verified, then what is next or needed from someone else.]
+
+**Comment**  
+[Two sentences: what changed or was verified, then what is next or needed from someone else.]
 
 **Completion update (fill in when closing)**  
-[What you actually delivered or decided, how you verified it, and any observed impact. Link the evidence if available.]
+[Two sentences: what was completed and how it was verified, then any observed impact or remaining need. Distinguish observed results from expected benefits.]
 
 See the [example Jira ticket](./jira_kanban_ticket_example.md) for a completed sample.
 
