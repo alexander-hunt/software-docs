@@ -1,1 +1,0 @@
-PLAT-142: SQS redelivered an EventBridge deployment event, and the Python worker started a second rollout. Updated the worker to skip repeats for the same request ID and target environment. pytest passed for repeated and distinct request IDs. Next: replay the same request in staging and check the EKS rollout and worker logs.

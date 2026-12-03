@@ -1,35 +1,30 @@
-# Issue Key: MOFFAT-27
+# Issue Key: MOFFAT-102
 
-*Fictional investigation based on the Moffat Bay Lodge reservation workflow.*
+*Simulated investigation based on [ADR 0002](./0002-cross-platform-tooling.md); the issue key and comments are illustrative.*
+
+**Issue type:** Investigation
 
 **Summary**
 
-Investigate why My Stays shows a different nightly rate from a new booking
+Decide how contributors run setup and validation on Windows, macOS, and Linux
 
 **Outcome and value**  
-A guest sees $195.00 per night for an Alder Suite reservation in My Stays and $204.75 when reviewing a new booking for the same room type. Determine whether the confirmed reservation was repriced or the two pages are showing rates from different points in time.
+Contributors on macOS and Linux need to run the same validation checks as their Windows teammates. A shared workflow would let everyone run the checks before opening a pull request and remove the need for a Windows CI runner just to execute a PowerShell script.
 
 **Scope**  
-Trace how the Flask booking summary, confirmation page, and My Stays get their prices. Compare a confirmed three-night reservation with a new three-night booking for the same room type using fictional data in the disposable MySQL test database.
+Compare keeping PowerShell as a prerequisite, maintaining separate scripts by platform, and using the team's existing Python 3.12 prerequisite. Cover virtual environment creation, development dependency installation, and creating `.env` from `.env.example` when needed, plus running Ruff lint, Ruff format checks, and pytest in order and stopping at the first failure. Record the recommendation and CI trade-offs in ADR 0002; implementing the scripts and changing CI are follow-up work.
 
 **Done when**  
-- Record the nightly rate and total shown by each page, along with the database fields that supply them.
-- Check whether the existing pytest cases cover the confirmed reservation after the catalog rate changes.
-- Decide whether to open a pricing fix and document the evidence behind that decision.
+- The comparison records what contributors would need to install or maintain under each option and how each would support setup and the required validation checks.
+- [ADR 0002](./0002-cross-platform-tooling.md) records the accepted approach for local development and CI, including what platform coverage CI would lose.
 
 ## Example comments
 
 **Comment**  
-Traced the new booking summary to `RoomType.current_nightly_rate` and the confirmation and My Stays pages to the saved `Reservation.nightly_rate` and `Reservation.total_cost`. Next I’ll compare what the three pages show for the same room type and stay length.
+The current validation gate assumes PowerShell, and CI uses a Windows runner just to launch it. I'll compare asking everyone to install PowerShell, keeping separate scripts, and using Python 3.12, which contributors already need.
 
 **Comment**  
-With the catalog at $204.75 per night, the new three-night booking showed $614.25, while the confirmation and My Stays still showed the saved $195.00 per night and $585.00 total. I’ll check the existing pytest coverage before deciding whether this needs a pricing fix.
+Standard-library Python avoids adding a shell prerequisite or maintaining separate copies of the validation steps. I'll recommend it in ADR 0002 and document that moving CI to Linux means it will no longer check Windows-only behavior.
 
 **Completion update**  
-Closed as expected behavior because the confirmed stay retained its saved rate and total, and the new booking used the current catalog rate. The existing pytest cases cover the historical nightly rate on both confirmed-stay pages, so no pricing fix is needed.
-
-## Source references
-
-- [Flask reservation routes](https://github.com/alexander-hunt/Moffat-Bay-Vacations/blob/217c903f1ab977f905aa8a6c321edebc9710c8f8/moffat_bay/reservations/routes.py#L31-L63)
-- [Booking summary template](https://github.com/alexander-hunt/Moffat-Bay-Vacations/blob/217c903f1ab977f905aa8a6c321edebc9710c8f8/moffat_bay/templates/reservations/summary.html#L15-L20)
-- [Reservation tests](https://github.com/alexander-hunt/Moffat-Bay-Vacations/blob/217c903f1ab977f905aa8a6c321edebc9710c8f8/tests/test_reservations.py#L215-L287)
+[ADR 0002](./0002-cross-platform-tooling.md) records the accepted choice: standard-library Python for setup and validation, with the Tests workflow on `ubuntu-latest`. Script and CI changes are follow-up work; this investigation did not verify cross-platform execution or measure CI savings.

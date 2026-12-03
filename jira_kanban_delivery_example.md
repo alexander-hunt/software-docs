@@ -1,5 +1,7 @@
 # Issue Key: PLAT-142
 
+**Issue type:** Delivery
+
 **Summary**
 
 Prevent duplicate Kubernetes rollouts during weekly deployments
