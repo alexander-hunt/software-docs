@@ -1,26 +1,27 @@
-# Issue Key: OPS-142
+# Issue Key: PLAT-142
 
 **Summary**
 
-Restore reliable data in the weekly finance export
+Prevent duplicate Kubernetes rollouts during weekly deployments
 
 **Outcome and value**  
-Finance needs current data in the weekly export to complete reconciliation.
+Release operators need a single rollout per deployment request. When Amazon SQS redelivers an event from EventBridge, the deployment worker can start a second rollout and make it unclear which run to monitor.
 
 **Scope**  
-Fix the stale-data issue in the existing export and verify the generated file against the source.
+Update the Python worker to start a rollout only once per deployment request ID and target environment. Verify the change with pytest and a staging rollout on Amazon EKS.
 
 **Done when**  
-- The export reflects the reporting period selected.
-- Finance confirms it can use the file for reconciliation.
+- A pytest regression test confirms that processing the same request twice starts only one rollout and preserves the original rollout status.
+- A second request with a different ID can still start a rollout in the same environment.
+- Replaying the same request in staging produces one rollout in EKS, and the worker logs that it skipped the duplicate.
 
 ## Example comments
 
 **Comment**  
-Corrected the reporting-period filter that caused the export to show stale data. Next, I’ll regenerate the file and verify its totals against the source.
+Updated the Python worker to skip duplicate requests, and the pytest regression tests passed for both repeated and distinct request IDs. Next, I’ll replay the same request in staging and check the rollout and worker logs.
 
 **Comment**  
-Regenerated the export for the selected period and confirmed its totals match the source. Finance still needs to confirm it can use the file for reconciliation.
+Replayed the same request in staging and observed one rollout in EKS. The worker logged that it skipped the duplicate, and I’ll check that the original rollout status is still visible.
 
 **Completion update**  
-Corrected the export's reporting-period filter, generated a new file, and matched its totals to the source. Finance confirmed the file was usable for reconciliation.
+The Python worker now skips duplicate deployment requests, and pytest confirmed that distinct requests still start separate rollouts. In staging, replaying a request produced one rollout, logged the skipped duplicate, and left the original rollout status visible.
