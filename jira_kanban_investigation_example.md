@@ -1,35 +1,24 @@
-# Issue Key: MOFFAT-27
+# MOFFAT-27 · Investigate a nightly rate difference
 
-*Fictional investigation based on the Moffat Bay Lodge reservation workflow.*
+**Status** — Done  
+**Resolution** — Expected behavior. The guest’s confirmed stay kept its original price. No pricing fix was needed.
 
-**Summary**
+## Guest report
 
-Investigate why My Stays shows a different nightly rate from a new booking
+In this fictional example, a guest booked three nights in an Alder Suite at Moffat Bay Lodge for $195.00 per night. Later, a new booking for the same room type showed $204.75 per night, while the original reservation in My Stays still showed $195.00. Did the lodge change the price of the confirmed stay?
 
-**Outcome and value**  
-A guest sees $195.00 per night for an Alder Suite reservation in My Stays and $204.75 when reviewing a new booking for the same room type. Determine whether the confirmed reservation was repriced or the two pages are showing rates from different points in time.
+## What the team checked
 
-**Scope**  
-Trace how the Flask booking summary, confirmation page, and My Stays get their prices. Compare a confirmed three-night reservation with a new three-night booking for the same room type using fictional data in the disposable MySQL test database.
+The team compared the same room type and stay length on three pages after the rate change, using sample data in a test database.
 
-**Done when**  
-- Record the nightly rate and total shown by each page, along with the database fields that supply them.
-- Check whether the existing pytest cases cover the confirmed reservation after the catalog rate changes.
-- Decide whether to open a pricing fix and document the evidence behind that decision.
+| Page | Nightly rate | Three-night total | Where the price comes from |
+| --- | ---: | ---: | --- |
+| New booking summary | $204.75 | $614.25 | Current room rate, multiplied by three for the total |
+| Confirmation for the original stay | $195.00 | $585.00 | The rate and total saved when the guest confirmed |
+| My Stays for the original stay | $195.00 | $585.00 | The same saved rate and total |
 
-## Example comments
+## Example Jira updates
 
-**Comment**  
-Traced the new booking summary to `RoomType.current_nightly_rate` and the confirmation and My Stays pages to the saved `Reservation.nightly_rate` and `Reservation.total_cost`. Next I’ll compare what the three pages show for the same room type and stay length.
+**In progress** — I’ve compared the three pages. Before closing the ticket, I’ll check whether the automated tests cover both pages that display the confirmed stay.
 
-**Comment**  
-With the catalog at $204.75 per night, the new three-night booking showed $614.25, while the confirmation and My Stays still showed the saved $195.00 per night and $585.00 total. I’ll check the existing pytest coverage before deciding whether this needs a pricing fix.
-
-**Completion update**  
-Closed as expected behavior because the confirmed stay retained its saved rate and total, and the new booking used the current catalog rate. The existing pytest cases cover the historical nightly rate on both confirmed-stay pages, so no pricing fix is needed.
-
-## Source references
-
-- [Flask reservation routes](https://github.com/alexander-hunt/Moffat-Bay-Vacations/blob/217c903f1ab977f905aa8a6c321edebc9710c8f8/moffat_bay/reservations/routes.py#L31-L63)
-- [Booking summary template](https://github.com/alexander-hunt/Moffat-Bay-Vacations/blob/217c903f1ab977f905aa8a6c321edebc9710c8f8/moffat_bay/templates/reservations/summary.html#L15-L20)
-- [Reservation tests](https://github.com/alexander-hunt/Moffat-Bay-Vacations/blob/217c903f1ab977f905aa8a6c321edebc9710c8f8/tests/test_reservations.py#L215-L287)
+**Done** — Existing tests check that Confirmation and My Stays display the saved $195.00 nightly rate when the current rate is $204.75. The new booking summary also has a test for the $204.75 rate and $614.25 total.
