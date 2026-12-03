@@ -26,7 +26,7 @@ Paste the summary and description into the corresponding Jira fields. Replace th
 **Completion update (fill in when closing)**  
 [What you actually delivered or decided, how you verified it, and any observed impact. Link the evidence if available.]
 
-See the [example Jira ticket](./jira_kanban_ticket_example.md) for a completed sample.
+See the [example Jira tickets](./jira_kanban_ticket_example.md) for completed rollout and deployment automation samples.
 
 ## Use it on your Kanban board
 
