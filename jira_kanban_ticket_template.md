@@ -26,24 +26,7 @@ Paste the summary and description into the corresponding Jira fields. Replace th
 **Completion update (fill in when closing)**  
 [What you actually delivered or decided, how you verified it, and any observed impact. Link the evidence if available.]
 
-## Example
-
-**Summary**
-
-Restore reliable data in the weekly finance export
-
-**Outcome and value**  
-Finance needs current data in the weekly export to complete reconciliation.
-
-**Scope**  
-Fix the stale-data issue in the existing export and verify the generated file against the source.
-
-**Done when**  
-- The export reflects the reporting period selected.
-- Finance confirms it can use the file for reconciliation.
-
-**Completion update**  
-Corrected the export's reporting-period filter, generated a new file, and matched its totals to the source. Finance confirmed the file was usable for reconciliation.
+See the [example Jira ticket](./jira_kanban_ticket_example.md) for a completed sample.
 
 ## Use it on your Kanban board
 
